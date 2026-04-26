@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slideshow</title>
+</head>
+<body>
+   <div id="container">
+        <div class="slides">
+            <img src="Screenshot (98).png" alt="Slide 1" width="600px" height="400px">
+        </div>
+        <div class="slides">
+            <img src="Screenshot (99).png" alt="Slide 2" width="600px" height="400px">
+        </div>
+        <div class="slides">
+            <img src="Screenshot (100).png" alt="Slide 3" width="600px" height="400px">
+        </div>
+        <button onclick="plusSlides(-1)">Previous</button>
+        <button onclick="plusSlides(1)">Next</button>
+   </div>
+
+  
+   
+   <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("slides");
+            if (n > slides.length) {
+                slideIndex = 1;
+            }
+            if (n < 1) {
+                slideIndex = slides.length;
+            }
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            
+            slides[slideIndex - 1].style.display = "block";
+        }
+    </script>
+</body>
+</html>
